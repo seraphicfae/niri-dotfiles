@@ -223,7 +223,7 @@ declare -a packages=(
     qbittorrent reflector rustup rsync snap-pac
 )
 declare -a appman_packages=(
-    helium eglantine elyprismlauncher
+    helium elyprismlauncher
 )
 declare -a flathub_packages=(
     com.github.tchx84.Flatseal com.valvesoftware.Steam
