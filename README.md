@@ -1,4 +1,4 @@
-# My niri dotfiles with Noctalia shell
+# My niri dotfiles with DMS
 
 ---
 
