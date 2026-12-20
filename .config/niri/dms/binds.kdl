@@ -67,7 +67,7 @@ binds {
     Mod+Shift+Up { move-window-up; }
     Mod+Space { toggle-window-floating; }
     Mod+Up { focus-window-up; }
-    Mod+B { spawn "helium"; }
+    Mod+B { spawn "helium-browser"; }
     Mod+Ctrl+R { spawn "record"; }
     Mod+E { spawn "zeditor"; }
     Mod+M { spawn "app.rufin.rufin"; }

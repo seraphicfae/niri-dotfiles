@@ -24,23 +24,6 @@ cd niri-dotfiles
 
 ---
 
-## Goals and scope of my dotfiles
-
-- Avoid writing to root and opt for local/user changes (besides packages).
-- Intentionally stay minimal and let the user customize their choices.
-- Follow XDG Base directory specification, and use systemd whenever possible.
-- Sensible configs for apps, niri, and related tooling (scripts).
-- Avoid the AUR whenever possible, and as much as possible.
-
-Even though these are my dotfiles, I try to keep out changes that would only 
-make sense on my machine, and may break configs for others. I created the SKIP ME
-section in setup.sh for this very reason. I do not want my dotfiles to be intrusive
-on user's home directory. While you can install these on a prebuilt system, if you blindly 
-paste commands, you could break your system. This is a problem with every dotfile,
-but I try to minimize this issue when possible.
-
----
-
 ## Manual Install: (Advanced users)
 
 ### Dependencies
@@ -50,14 +33,13 @@ sudo pacman -S \
 alacritty adw-gtk-theme base-devel breeze ddcutil dms fastfetch \
 ffmpegthumbnailer fish imagemagick imv inter-font libnotify ly \
 matugen mpv niri noto-fonts-cjk noto-fonts-emoji papirus-icon-theme \
-qt6-wayland starship ttf-jetbrains-mono-nerd wl-clipboard \
-xdg-desktop-portal-gnome xwayland-satellite zed
+starship ttf-jetbrains-mono-nerd wl-clipboard xdg-desktop-portal-gnome \
+xwayland-satellite zed
 ```
 
 ```bash
 git clone https://aur.archlinux.org/qtengine
-cd qtengine
-makepkg -si
+makepkg -si -D qtengine
 ```
 
 #### Steps
@@ -70,7 +52,7 @@ cp -r .local/share/* "$HOME/.local/share/"
 
 cp -r .local/state/* "$HOME/.local/state/"
 
-cp -r Pictures/ "$HOME/Pictures"
+cp -r Pictures/* "$HOME/Pictures"
 
 gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'

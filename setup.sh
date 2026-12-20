@@ -33,8 +33,8 @@ declare -a packages=(
     alacritty adw-gtk-theme base-devel breeze ddcutil dms fastfetch
     ffmpegthumbnailer fish imagemagick imv inter-font libnotify ly
     matugen mpv niri noto-fonts-cjk noto-fonts-emoji papirus-icon-theme
-    qt6-wayland starship ttf-jetbrains-mono-nerd wl-clipboard
-    xdg-desktop-portal-gnome xwayland-satellite zed
+    starship ttf-jetbrains-mono-nerd wl-clipboard xdg-desktop-portal-gnome
+    xwayland-satellite zed
 )
 
 mapfile -t packages < <(pacman -T "${packages[@]}")
@@ -56,9 +56,7 @@ if ((${#packages[@]})); then
               -e '/-DQT5_PLUGINDIR/d' \
               -e '/-DCMAKE_BUILD_TYPE=Release/a\    -DBUILD_QT5=OFF' \
               "$dotfiles_directory/qtengine/PKGBUILD"
-            cd "$dotfiles_directory"/qtengine
-            makepkg -si
-            cd "$dotfiles_directory"
+            makepkg -si -D qtengine
             okay "Packages installed."
             break
             ;;
@@ -163,7 +161,7 @@ EOF
 declare -a services=(
     ly@tty2
 )
-declare -a user_services=(
+declare -a niri_services=(
     dms
 )
 
@@ -177,9 +175,9 @@ while true; do
             sudo systemctl enable "${service}.service" && okay "${service} enabled."
         done
 
-        info "Linking ${user_services[@]} to niri.service "
-        for user_service in "${user_services[@]}"; do
-            systemctl --user add-wants niri.service "${user_service}.service" && okay "${user_service} linked."
+        info "Linking ${niri_services[@]} to niri.service "
+        for user_service in "${niri_services[@]}"; do
+            systemctl --user add-wants niri.service "${niri_services}.service" && okay "${niri_services} linked."
         done
 
         if command -v fish &>/dev/null; then
@@ -218,24 +216,25 @@ cat <<"EOF"
 EOF
 
 declare -a packages=(
-    apparmor chipass discord gamemode gnome-keyring flatpak fwupd
-    helix kid3 pacman-contrib plymouth pnpm power-profiles-daemon
+    oo7 apparmor chipass discord gamemode flatpak fwupd helix
+    kid3 pacman-contrib plymouth pnpm power-profiles-daemon
     qbittorrent reflector rustup rsync snap-pac
 )
-declare -a appman_packages=(
-    helium elyprismlauncher
+declare -a aur_packages=(
+    helium-browser-bin wl-screenrec
 )
-declare -a flathub_packages=(
+declare -a flatpaks=(
     com.github.tchx84.Flatseal com.valvesoftware.Steam
     app.rufin.rufin org.localsend.localsend_app
+    org.freesmlauncher.FreesmLauncher
 )
 declare -a services=(
     auditd apparmor reflector.timer fstrim.timer paccache.timer
     snapper-cleanup.timer snapper-timeline.timer systemd-oomd
     power-profiles-daemon
 )
-declare -a user_services=(
-    gnome-keyring-daemon.service plasma-polkit-agent.service
+declare -a niri_services=(
+    oo7-daemon.service
 )
 
 mapfile -t packages < <(pacman -T "${packages[@]}" 2>/dev/null)
@@ -255,24 +254,24 @@ while true; do
         grep -q '^Color' /etc/pacman.conf || sudo sed -i 's/^#Color/Color/' /etc/pacman.conf
         grep -q '^ILoveCandy' /etc/pacman.conf || sudo sed -i '/^Color/a ILoveCandy' /etc/pacman.conf
 
-        info "Setting up AppMan and its packages"
-        if command -v appman &>/dev/null; then
-            info "AppMan is already installed."
+        info "Downloading paru and AUR packages"
+        if command -v paru &>/dev/null; then
+            info "paru is already installed."
         else
-            info "Downloading the AppMan script..."
-            curl -L https://raw.githubusercontent.com/ivan-hc/AM/refs/heads/main/APP-MANAGER -o "$HOME/.local/bin/appman"
-            chmod +x "$HOME/.local/bin/appman"
+            info "Installing paru..."
+            git clone https://aur.archlinux.org/paru-bin
+            makepkg -si -D paru-bin
         fi
-        mkdir -p "$HOME/.config/appman"
-        [ -f "$HOME/.config/appman/appman-config" ] || echo "$HOME/.local/share/AM/apps" | tee "$HOME/.config/appman/appman-config"
-        appman -i "${appman_packages[@]}"
-        appman --icons --all
+        # Why must I do this for helium browser
+        gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys BE677C1989D35EAB2C5F26C9351601AD01D6378E
+        paru -S "${aur_packages[@]}"
 
-        info "Installing arch packages, flatpaks and starting systemd services..."
+        info "Installing Arch packages, setting up Flatpaks, and starting systemd services..."
         sudo pacman -S "${packages[@]}"
-        flatpak install -y flathub "${flathub_packages[@]}"
+        flatpak remote-add --if-not-exists freesmlauncher https://flatpak.freesmlauncher.org/freesmlauncher.flatpakrepo
+        flatpak install -y "${flatpaks[@]}"
         sudo systemctl enable "${services[@]}"
-        systemctl --user add-wants niri.service "${user_services[@]}"
+        systemctl --user add-wants niri.service "${niri_services[@]}"
 
         info "Setting up Plymouth boot splash, AppArmor, and AMD tweaks..."
         sudo mkdir -p /etc/cmdline.d
@@ -315,7 +314,7 @@ while true; do
         info "Setting up autostart apps..."
         mkdir -p "$HOME/.config/autostart"
         ln -sf "/var/lib/flatpak/exports/share/applications/com.valvesoftware.Steam.desktop" "$HOME/.config/autostart"
-        ln -sf "$HOME/.local/share/applications/helium-AM.desktop" "$HOME/.config/autostart"
+        ln -sf "/usr/share/applications/helium-browser.desktop" "$HOME/.config/autostart"
         ln -sf "/usr/share/applications/discord.desktop" "$HOME/.config/autostart"
         sudo desktop-file-edit --set-key Exec --set-value '/usr/bin/discord discord://-/channels/@me' /usr/share/applications/discord.desktop
 
@@ -329,14 +328,6 @@ while true; do
         rm -rf "$HOME/.cache"
         sudo btrfs subvolume create "$HOME/.cache"
         sudo chown $USER:$USER "$HOME/.cache"
-
-        if command -v vencordinstaller &>/dev/null; then
-            info "Vencord installer is already downloaded."
-        else
-            info "Downloading Vencord installer..."
-            curl -L https://github.com/Vendicated/VencordInstaller/releases/latest/download/VencordInstallerCli-Linux -o "$HOME/.local/bin/vencordinstaller"
-            chmod +x "$HOME/.local/bin/vencordinstaller"
-        fi
 
         info "Creating template file, symlinkng KColorScheme as kdeglobals, and making an shell aliases..."
         mkdir -p "$HOME/Templates"

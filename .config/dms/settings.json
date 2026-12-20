@@ -17,6 +17,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -24,10 +25,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -206,12 +209,44 @@
       "showOnLastDisplay": true,
       "leftWidgets": [
         "workspaceSwitcher",
-        "cpuUsage",
-        "memUsage",
         {
-          "id": "cpuTemp",
           "enabled": true,
-          "minimumWidth": true
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "temp"
+              ]
+            }
+          ]
         },
         "notificationButton",
         "clipboard"
@@ -257,7 +292,7 @@
       "dot": true
     }
   ],
-  "configVersion": 42,
+  "configVersion": 52,
   "dmsWindowsFloatingSeeded": [
     "niri"
   ],
@@ -343,7 +378,41 @@
       "w": 3,
       "h": 1,
       "col": 0,
-      "row": 4
+      "row": 4,
+      "instanceId": "sysmon-4",
+      "config": {
+        "layout": "tiles",
+        "style": "meter",
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "disk",
+            "vals": [
+              "space"
+            ],
+            "graph": false,
+            "on": false
+          }
+        ],
+        "listStyle": "tiles",
+        "showHeader": false
+      }
     }
   ],
   "dashOptions": {},
@@ -734,5 +803,12 @@
   "osdCapsLockEnabled": true,
   "iconThemePerMode": false,
   "matugenTemplateAlacritty": true,
-  "matugenTemplateKcolorscheme": true
+  "matugenTemplateKcolorscheme": true,
+  "matugenTemplateGtk": true,
+  "runDmsMatugenTemplates": true,
+  "desktopWidgetInstances": [],
+  "motionDuration": 0,
+  "controlCenterColumns": 8,
+  "screenshotAnnotate": true,
+  "screenshotClipboardFile": true
 }
