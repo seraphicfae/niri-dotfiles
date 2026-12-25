@@ -68,9 +68,9 @@ window-rule {
 }
 
 window-rule {
-    opacity 0.9
     exclude title="Picture in picture"
     exclude app-id="io.github.zortos293.lichii|discord|helium|imv|mpv|org.gnome.Boxes|steam"
+    opacity 0.90
 }
 
 window-rule {
@@ -102,11 +102,6 @@ window-rule {
     exclude title="^Steam$|^Freesm Launcher"
     open-floating true
     open-on-workspace "3"
-}
-
-window-rule {
-    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
-    default-floating-position x=10 y=10 relative-to="bottom-right"
 }
 
 window-rule {
@@ -149,3 +144,4 @@ include "dms/binds.kdl"
 include "dms/cursor.kdl"
 include "dms/input.kdl"
 include "dms/colors.kdl"
+include "dms/animations.kdl"

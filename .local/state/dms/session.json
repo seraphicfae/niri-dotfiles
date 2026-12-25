@@ -14,14 +14,7 @@
     "orbit": null,
     "petal": null
   },
-  "wallpaperPath": "~/Pictures/wallpapers/wallpaper_01.jpg",
-  "lockScreenAutoPositions": {
-    "DP-1": {
-      "width": 1920,
-      "height": 1080,
-      "positions": {}
-    }
-  },
+  "wallpaperPath": "~/Pictures/wallpapers/wallpaper_14.jpg",
   "wallpaperTransition": "random",
   "wallpaperCyclingEnabled": true,
   "wallpaperCyclingInterval": 14400,

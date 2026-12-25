@@ -30,5 +30,5 @@ starship init fish | source
 alias ff='clear && fastfetch'
 alias ls='ls --color=auto --group-directories-first --human-readable -F'
 alias grep='grep --color=auto'
-alias update='checkupdates && flatpak update && appman -u'
+alias update='checkupdates && flatpak update'
 alias kill-orphans='sudo pacman -Rns $(pacman -Qtdq)'

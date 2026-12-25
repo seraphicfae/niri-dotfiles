@@ -196,7 +196,8 @@
       "islandSatellitesEnabled": true,
       "islandSatellitePosition": "edges",
       "islandSatelliteGothCorners": true,
-      "islandSatelliteFollowInterfaceStyle": true
+      "islandSatelliteFollowInterfaceStyle": true,
+      "islandHighContrast": false
     },
     {
       "id": "dot1793550830481",
@@ -471,7 +472,7 @@
   "focusRingEnabled": false,
   "niriLayoutGapsOverride": 8,
   "radiusStrength": 50,
-  "niriLayoutRadiusOverride": 10,
+  "niriLayoutRadiusOverride": 16,
   "launcherPluginVisibility": {
     "dms_settings_search": {
       "allowWithoutTrigger": false
@@ -800,7 +801,7 @@
   "niriOverviewLauncherStyle": "full",
   "dankLauncherV2ShowFooter": true,
   "launcherStyle": "spotlight",
-  "osdCapsLockEnabled": true,
+  "osdCapsLockEnabled": false,
   "iconThemePerMode": false,
   "matugenTemplateAlacritty": true,
   "matugenTemplateKcolorscheme": true,
@@ -810,5 +811,48 @@
   "motionDuration": 0,
   "controlCenterColumns": 8,
   "screenshotAnnotate": true,
-  "screenshotClipboardFile": true
+  "screenshotClipboardFile": true,
+  "reduceMotion": false,
+  "terminalOpacity": 100,
+  "matugenChromiumPolicy": true,
+  "matugenTemplateEquicord": false,
+  "matugenTemplateBetterDiscord": false,
+  "interfaceStyle": "expressive",
+  "springBounce": 1,
+  "enableRippleEffects": true,
+  "motionEffect": 0,
+  "compositorAnimationPreset": "dms",
+  "osdNumLockEnabled": false,
+  "useSystemSoundTheme": false,
+  "blurredWallpaperLayer": false,
+  "compositorAnimationSlowdown": 0.7,
+  "compositorAnimationOverrides": {
+    "popups": {
+      "duration": 320,
+      "bounce": 15
+    },
+    "workspace": {
+      "duration": 430,
+      "bounce": 15
+    },
+    "movement": {
+      "duration": 470,
+      "bounce": 15
+    },
+    "open": {
+      "duration": 150,
+      "bounce": 15
+    }
+  },
+  "niriLayoutTransparentBackdrop": false,
+  "niriLayoutBorderSize": 3,
+  "screenCornersEnabled": false,
+  "settingsWindowLayout": "integrated",
+  "m3ElevationEnabled": true,
+  "m3ElevationLightDirection": "top",
+  "m3ElevationIntensity": 12,
+  "m3ElevationOpacity": 30,
+  "m3ElevationColorMode": "default",
+  "textRenderType": 0,
+  "textRenderQuality": 0
 }

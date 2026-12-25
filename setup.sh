@@ -14,7 +14,6 @@ ask() { printf "\e[1;35m[  ??  ] %s \e[0m " "$@"; }
 dotfiles_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 log_file="${dotfiles_directory}/$(date +%Y%m%d%H%M%S).log"
-export PATH="$HOME/.local/bin:$PATH"
 exec > >(tee -a "$log_file") 2>&1
 
 # ────────────────[ Package Installation ]────────────────
@@ -182,7 +181,7 @@ while true; do
 
         if command -v fish &>/dev/null; then
             if [[ "$SHELL" != "/usr/bin/fish" ]]; then
-                info "Setting Fish as default shell..."
+                info "Setting fish as default shell..."
                 chsh -s /usr/bin/fish "$USER"
                 okay "Fish set."
             else
@@ -334,7 +333,7 @@ while true; do
         touch "$HOME/Templates/new"
         ln -sf "$HOME/.local/share/color-schemes/DankMatugenDark.colors" "$HOME/.config/kdeglobals"
         alias ssh='ssh -F ~/.config/ssh/config'
-        alias flatpak-build='flatpak run org.flatpak.Builder --install build-directory --user --force-clean'
+        alias flatpak-build='flatpak run org.flatpak.Builder --install build-directory --system --force-clean'
         funcsave ssh
         funcsave flatpak-build
         okay "Done!"
