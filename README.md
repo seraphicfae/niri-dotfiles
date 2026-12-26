@@ -39,13 +39,7 @@ xwayland-satellite zed
 
 ```bash
 git clone https://aur.archlinux.org/qtengine
-sed -i \
-  -e '/kconfigwidgets5/d' \
-  -e '/kiconthemes5/d' \
-  -e '/qt5-base/d' \
-  -e '/-DQT5_PLUGINDIR/d' \
-  -e '/-DCMAKE_BUILD_TYPE=Release/a\    -DBUILD_QT5=OFF' \
-  "qtengine/PKGBUILD"
+git -C qtengine apply ../0001-do-not-build-qt5.patch
 makepkg -si -D qtengine
 ```
 

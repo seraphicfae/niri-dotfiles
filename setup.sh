@@ -16,6 +16,8 @@ dotfiles_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 log_file="${dotfiles_directory}/$(date +%Y%m%d%H%M%S).log"
 exec > >(tee -a "$log_file") 2>&1
 
+cd ${dotiles_directory}
+
 # ────────────────[ Package Installation ]────────────────
 sleep 2
 clear
@@ -48,13 +50,7 @@ if ((${#packages[@]})); then
         [Yy])
             sudo pacman -S "${packages[@]}"
             git clone https://aur.archlinux.org/qtengine
-            sed -i \
-              -e '/kconfigwidgets5/d' \
-              -e '/kiconthemes5/d' \
-              -e '/qt5-base/d' \
-              -e '/-DQT5_PLUGINDIR/d' \
-              -e '/-DCMAKE_BUILD_TYPE=Release/a\    -DBUILD_QT5=OFF' \
-              "$dotfiles_directory/qtengine/PKGBUILD"
+            git -C qtengine apply ../0001-do-not-build-qt5.patch
             makepkg -si -D qtengine
             okay "Packages installed."
             break
@@ -249,10 +245,6 @@ while true; do
     echo
     case "${input:-n}" in
     [Yy])
-        info "Enabling Color output and ILoveCandy in /etc/pacman.conf..."
-        grep -q '^Color' /etc/pacman.conf || sudo sed -i 's/^#Color/Color/' /etc/pacman.conf
-        grep -q '^ILoveCandy' /etc/pacman.conf || sudo sed -i '/^Color/a ILoveCandy' /etc/pacman.conf
-
         info "Downloading paru and AUR packages"
         if command -v paru &>/dev/null; then
             info "paru is already installed."

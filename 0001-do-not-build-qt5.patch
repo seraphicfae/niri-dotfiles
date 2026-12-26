@@ -1,0 +1,36 @@
+From 413c553ed2a8aee3212cc375312789d033e53a96 Mon Sep 17 00:00:00 2001
+From: Mei Mei <seraphicfae@proton.me>
+Date: Fri, 25 Dec 2026 21:50:33 -0500
+Subject: [PATCH] do not build qt5
+
+---
+ PKGBUILD | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/PKGBUILD b/PKGBUILD
+index 132431e..9b83e33 100644
+--- a/PKGBUILD
++++ b/PKGBUILD
+@@ -13,10 +13,7 @@ depends=(
+   kconfig
+   kiconthemes
+   kconfigwidgets
+-  kconfigwidgets5
+-  kiconthemes5
+   qt6-base
+-  qt5-base
+ )
+ makedepends=(
+   cmake
+@@ -45,7 +42,7 @@ build() {
+     -G Ninja
+     -DCMAKE_BUILD_TYPE=Release
+     -DCMAKE_INSTALL_PREFIX='/usr'
+-    -DQT5_PLUGINDIR=lib/qt/plugins
++    -DBUILD_QT5=OFF
+     -Wno-dev
+   )
+ 
+-- 
+2.98.0
+
