@@ -9,6 +9,7 @@ https://github.com/user-attachments/assets/9dc9ab6c-8d8a-4e98-a2fc-0bb286a86cf4
 ---
 
 ## Quick Install:
+
 > [!WARNING]
 > Don't run random scripts blindly
 > Always verify PKGBUILDs and bash scripts
@@ -44,6 +45,7 @@ makepkg -si -D qtengine
 ```
 
 #### Steps
+
 ```bash
 cd niri-dotfiles
 
@@ -63,11 +65,15 @@ gsettings set org.gnome.desktop.interface cursor-size '24'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gtk.gtk4.Settings.FileChooser show-hidden true
 gsettings set org.gtk.gtk4.Settings.FileChooser sort-directories-first true
-
 ln -sf /usr/share/themes/adw-gtk3/gtk-4.0/libadwaita.css "$HOME/.config/gtk-4.0/"
+
+sudo mkdir -p /root/.config /root/.local/share/color-schemes
+sudo ln -sf "$HOME/.config/qtengine/" /root/.config/
+sudo ln -sf "$HOME/.local/share/color-schemes/DankMatugenDark.colors" /root/.local/share/color-schemes/
 ```
 
 #### Finalizing
+
 ```bash
 sudo systemctl enable ly@tty2
 
@@ -84,14 +90,11 @@ chsh -s /usr/bin/fish
 Due to CachyOS using a mix of custom repos for packages, \
 it's likely to not work well with the script. Use at your own risk.
 
-**Qt themes are broken!** \
-Install `qtengine` and configure it.
-
 **The screen recording keybind isn't working!** \
 Install wl-screenrec via cargo or the AUR.
 
 **My screen is grey/there's no wallpaper!** \
-`Super + W` and choose which wallpaper you want!
+Press `Super + W` and choose which wallpaper you want!
 
 **My Display Manager is black/can't log in** \
 This is likely due to multiple display managers active (Sddm, Greeter, etc). \

@@ -1,8 +1,11 @@
 {
+  "misc": {
+    "menusHaveIcons": true,
+    "shortcutsForContextMenus": true,
+    "singleClickActivate": false
+  },
   "theme": {
-    "colorScheme": "/home/meimei/.local/share/color-schemes/DankMatugenDark.colors",
-    "iconTheme": "Papirus-Dark",
-    "style": "breeze",
+    "colorScheme": "$HOME/.local/share/color-schemes/DankMatugen.colors",
     "font": {
       "family": "Inter",
       "size": 11,
@@ -12,11 +15,8 @@
       "family": "Inter",
       "size": 11,
       "weight": -1
-    }
-  },
-  "misc": {
-    "menusHaveIcons": true,
-    "singleClickActivate": false,
-    "shortcutsForContextMenus": true
+    },
+    "iconTheme": "Papirus-Dark",
+    "style": "breeze"
   }
 }
