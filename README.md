@@ -66,10 +66,6 @@ gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gtk.gtk4.Settings.FileChooser show-hidden true
 gsettings set org.gtk.gtk4.Settings.FileChooser sort-directories-first true
 ln -sf /usr/share/themes/adw-gtk3/gtk-4.0/libadwaita.css "$HOME/.config/gtk-4.0/"
-
-sudo mkdir -p /root/.config /root/.local/share/color-schemes
-sudo ln -sf "$HOME/.config/qtengine/" /root/.config/
-sudo ln -sf "$HOME/.local/share/color-schemes/DankMatugenDark.colors" /root/.local/share/color-schemes/
 ```
 
 #### Finalizing

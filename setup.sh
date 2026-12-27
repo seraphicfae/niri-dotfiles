@@ -132,10 +132,6 @@ while true; do
         ln -sf /usr/share/themes/adw-gtk3/gtk-4.0/libadwaita.css "$HOME/.config/gtk-4.0/"
         okay "GTK 4 set!"
 
-        info "Setting up Qt..."
-        sudo mkdir -p /root/.config /root/.local/share/color-schemes
-        sudo ln -sf "$HOME/.config/qtengine/" /root/.config/
-        sudo ln -sf "$HOME/.local/share/color-schemes/DankMatugenDark.colors" /root/.local/share/color-schemes/
         break
         ;;
     [Nn])
@@ -328,7 +324,7 @@ while true; do
         info "Creating template file, symlinkng KColorScheme as kdeglobals, and making an shell aliases..."
         mkdir -p "$HOME/Templates"
         touch "$HOME/Templates/new"
-        ln -sf "$HOME/.local/share/color-schemes/DankMatugenDark.colors" "$HOME/.config/kdeglobals"
+        ln -sf "$HOME/.local/share/color-schemes/DankMatugen.colors" "$HOME/.config/kdeglobals"
         alias ssh='ssh -F ~/.config/ssh/config'
         alias flatpak-build='flatpak run org.flatpak.Builder --install build-directory --system --force-clean'
         funcsave ssh
