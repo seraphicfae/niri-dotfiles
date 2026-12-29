@@ -310,10 +310,9 @@ while true; do
         ln -sf "/usr/share/applications/discord.desktop" "$HOME/.config/autostart"
         sudo desktop-file-edit --set-key Exec --set-value '/usr/bin/discord discord://-/channels/@me' /usr/share/applications/discord.desktop
 
-        info "Copying Helix and Qt config for root..."
+        info "Copying Helix config for root..."
         sudo mkdir -p /root/.config
         sudo cp -r "$HOME/.config/helix" /root/.config
-        sudo cp -r "$HOME/.config/qtengine" /root/.config
 
         info "Setting up ~/.cache as a BTRFS subvolume..."
         bash
