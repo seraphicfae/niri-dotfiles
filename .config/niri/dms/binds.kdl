@@ -73,6 +73,6 @@ binds {
     Mod+M { spawn "app.rufin.rufin"; }
     Mod+Return { spawn "alacritty"; }
     Mod+Shift+F { spawn "nautilus"; }
-    Mod+V { spawn "discord" "discord://-/channels/@me"; }
+    Mod+V { spawn "discord"; }
     Mod+A { toggle-overview; }
 }
