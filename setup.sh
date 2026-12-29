@@ -315,8 +315,7 @@ while true; do
         sudo cp -r "$HOME/.config/helix" /root/.config
 
         info "Setting up ~/.cache as a BTRFS subvolume..."
-        bash
-        rm -rf "$HOME/.cache"
+        bash rm -rf "$HOME/.cache"
         sudo btrfs subvolume create "$HOME/.cache"
         sudo chown $USER:$USER "$HOME/.cache"
 
