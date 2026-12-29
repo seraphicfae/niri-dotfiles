@@ -230,7 +230,7 @@ declare -a services=(
     power-profiles-daemon
 )
 declare -a niri_services=(
-    oo7-daemon.service
+    dms.service
 )
 
 mapfile -t packages < <(pacman -T "${packages[@]}" 2>/dev/null)
