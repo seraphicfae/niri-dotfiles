@@ -320,14 +320,16 @@ while true; do
         sudo btrfs subvolume create "$HOME/.cache"
         sudo chown $USER:$USER "$HOME/.cache"
 
-        info "Creating template file, symlinkng KColorScheme as kdeglobals, and making an shell aliases..."
+        info "Creating template file, symlinkng KColorScheme as kdeglobals, and making shell aliases..."
         mkdir -p "$HOME/Templates"
         touch "$HOME/Templates/new"
         ln -sf "$HOME/.local/share/color-schemes/DankMatugen.colors" "$HOME/.config/kdeglobals"
         alias ssh='ssh -F ~/.config/ssh/config'
         alias flatpak-build='flatpak run org.flatpak.Builder --install build-directory --system --force-clean'
+        alias flatpak-verify='flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest'
         funcsave ssh
         funcsave flatpak-build
+        funcsave flatpak-verify
         okay "Done!"
         break
         ;;
