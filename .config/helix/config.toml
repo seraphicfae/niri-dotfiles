@@ -12,5 +12,9 @@ normal = "underline"
 [editor.soft-wrap]
 enable = true
 
+[editor.file-picker]
+parents = false
+hidden = false
+
 [keys.normal]
 ";" = "command_mode"

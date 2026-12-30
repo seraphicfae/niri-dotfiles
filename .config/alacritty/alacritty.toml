@@ -1,10 +1,11 @@
 [general]
 import = [
-    "~/.config/alacritty/themes/noctalia.toml"
+    "~/.config/alacritty/dank-theme.toml",
 ]
 
 [window]
 padding = { x = 10, y = 10 }
+opacity = 0.9
 
 [font]
 size = 11

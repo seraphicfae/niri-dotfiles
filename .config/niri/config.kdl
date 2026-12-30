@@ -71,7 +71,7 @@ window-rule {
 
 window-rule {
     exclude title="Picture in picture"
-    exclude app-id="alacritty|io.github.zortos293.lichii|discord|helium|imv|mpv|org.gnome.Boxes|steam"
+    exclude app-id="Alacritty|io.github.zortos293.lichii|discord|helium|imv|mpv|org.gnome.Boxes|steam|dev.zed.Zed"
     opacity 0.90
 }
 
