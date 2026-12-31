@@ -1,6 +1,6 @@
-From 413c553ed2a8aee3212cc375312789d033e53a96 Mon Sep 17 00:00:00 2001
+From 6d4f99b1ef28eaa84365cac4edcecde7087e676a Mon Sep 17 00:00:00 2001
 From: Mei Mei <seraphicfae@proton.me>
-Date: Fri, 25 Dec 2026 21:50:33 -0500
+Date: Thu, 31 Dec 2026 06:14:40 -0500
 Subject: [PATCH] do not build qt5
 
 ---
@@ -8,21 +8,23 @@ Subject: [PATCH] do not build qt5
  1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/PKGBUILD b/PKGBUILD
-index 132431e..9b83e33 100644
+index cbc1fdc..d2b52ba 100644
 --- a/PKGBUILD
 +++ b/PKGBUILD
-@@ -13,10 +13,7 @@ depends=(
+@@ -13,12 +13,9 @@ depends=(
    kconfig
    kiconthemes
    kconfigwidgets
 -  kconfigwidgets5
 -  kiconthemes5
+   libgcc
+   libstdc++
    qt6-base
 -  qt5-base
  )
  makedepends=(
    cmake
-@@ -45,7 +42,7 @@ build() {
+@@ -47,7 +44,7 @@ build() {
      -G Ninja
      -DCMAKE_BUILD_TYPE=Release
      -DCMAKE_INSTALL_PREFIX='/usr'
